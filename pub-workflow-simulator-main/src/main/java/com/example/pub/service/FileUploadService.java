@@ -18,10 +18,20 @@ public class FileUploadService {
 
         try {
             byte[] data = s3Client.read(s3Path);
-            advertiserClient.uploadSegment(s3Path, data);
+            int retryCount = 0;
+            while (retryCount < 3) {
+                try {
+                    advertiserClient.uploadSegment(s3Path, data);
+                    return;
+                } catch (Exception e) {
+                    retryCount++;
+                }
+            }
+            throw new RetriableActivityException(
+                "Unable to upload file from '" + s3Path + "' after 3 retries", e
+            );
 
         } catch (Exception e) {
-            // BUG: No retry logic
             throw new RetriableActivityException(
                 "Unable to upload file from '" + s3Path + "'", e
             );
