@@ -9,7 +9,11 @@ public class Main {
 
         try {
             executor.run();
+        } catch (RuntimeException e) {
+            System.err.println("Error executing workflow: " + e.getMessage());
+            e.printStackTrace();
         } catch (Exception e) {
+            System.err.println("Unexpected error: " + e.getMessage());
             e.printStackTrace();
         }
     }
