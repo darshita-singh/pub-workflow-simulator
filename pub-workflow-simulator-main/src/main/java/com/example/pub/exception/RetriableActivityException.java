@@ -1,8 +1,10 @@
 package com.example.pub.exception;
 
+import java.io.IOException;
+
 public class RetriableActivityException extends RuntimeException {
 
-    public RetriableActivityException(String message, Throwable cause) {
+    public RetriableActivityException(String message, IOException cause) {
         super(message, cause);
     }
 }
