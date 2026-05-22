@@ -8,10 +8,14 @@ public class AdvertiserClient {
 
         // BUG: Only handles IN_PROGRESS
         if (!state.equals("IN_PROGRESS")) {
-            throw new RuntimeException(
+            throw new com.xyz.dat.shared.exception.RetriableActivityException(
                 "Unexpected state returned by advertiser request to upload file segment " + s3Path
             );
         }
+    }
+
+    private String callExternalApi() {
+        return "IN_PROGRESS";
     }
 
     private String callExternalApi() {
