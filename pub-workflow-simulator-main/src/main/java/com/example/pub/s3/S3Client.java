@@ -4,7 +4,14 @@ import java.io.IOException;
 
 public class S3Client {
 
-    public byte[] read(String path) throws IOException {
-        throw new IOException("S3 read failure");
+    private final String bucketName;
+
+    public S3Client(String bucketName) {
+        this.bucketName = bucketName;
+    }
+
+    public byte[] read(String key) throws IOException {
+        // Implement S3 read logic here
+        return new byte[0];
     }
 }
