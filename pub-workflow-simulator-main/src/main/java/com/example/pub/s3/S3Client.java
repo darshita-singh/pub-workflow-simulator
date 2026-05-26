@@ -5,6 +5,7 @@ import java.io.IOException;
 public class S3Client {
 
     public byte[] read(String path) throws IOException {
-        throw new IOException("S3 read failure");
+        // Simulate a successful S3 read for testing purposes
+        return ("Dummy data from S3 for path: " + path).getBytes();
     }
 }

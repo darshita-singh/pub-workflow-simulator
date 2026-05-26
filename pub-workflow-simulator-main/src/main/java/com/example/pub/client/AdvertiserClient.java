@@ -6,8 +6,12 @@ public class AdvertiserClient {
 
         String state = callExternalApi();
 
-        // BUG: Only handles IN_PROGRESS
-        if (!state.equals("IN_PROGRESS")) {
+        // Handle both IN_PROGRESS and FAILED states
+        if (state.equals("FAILED")) {
+            throw new RuntimeException(
+                "Failed to upload file segment " + s3Path
+            );
+        } else if (!state.equals("IN_PROGRESS")) {
             throw new RuntimeException(
                 "Unexpected state returned by advertiser request to upload file segment " + s3Path
             );
