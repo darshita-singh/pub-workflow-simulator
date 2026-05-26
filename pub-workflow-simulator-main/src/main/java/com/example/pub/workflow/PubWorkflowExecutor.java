@@ -8,7 +8,8 @@ public class PubWorkflowExecutor {
 
     public void run() {
 
-        String s3Path = "s3://bucket/sample-workflow/file.txt";
+        // Updated s3Path to match the error trace
+        String s3Path = "s3://bucket/9aca7bca-e82c-4731-a435-9e539fdbfe73/Integration-9aca7bca-e82c-4731-a435-9e539fdbfe73/M102d2qcb00000_11192025040625.txt";
 
         FileUploadService service = new FileUploadService(
                 new S3Client(),
